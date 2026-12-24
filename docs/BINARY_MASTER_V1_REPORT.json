@@ -453,7 +453,7 @@
     "dictionary/INDICATOR_SETTINGS.json": "015aae37cd549ab6297407b501534d2143a02c70c0b482ac330c6b9b570ad610"
   },
   "code_fingerprints": {
-    "world_binary_master.py": "cc8e5ed4aa483595f41fffec9835d3f24263de0e22796733e2d3bac6c07f3ee0",
+    "world_binary_master.py": "08f2e5e4e0985395c82f00c38d7562610dcdd87f95b0e3ba844ab6ebb1c09819",
     "world_binary_price.py": "289d21af725154909eeaceac68f6f994799b155a89468fa4eb9a02bc4f428554",
     "world_binary_questions.py": "ef4b3905300481cf29bf402cce224250d376abdd04702fb58d91c16faaacf3e1",
     "ci/binary_master_build.py": "fd5d525c39604d5a9b208523b03458c9d8ef018e0122036e7262c5aa4aad0b5f",

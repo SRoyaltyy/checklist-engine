@@ -574,15 +574,19 @@ def _legs_3atr(close_w, atr_w, leg_atr, leg_min_bars, base_min_bars,
         labeled.append(leg)
     # merge short non-shock completed legs into the following leg
     merged = []
-    for leg in labeled:
-        if (merged and leg is not labeled[-1] and leg['n'] < leg_min_bars
-                and not leg['label'].startswith('shock')):
-            nxt = merged.pop()
-            combined = _mk(leg['start'], nxt['end'], nxt['direction'])
-            combined['label'] = _label(combined, merged)
-            merged.append(combined)
+    pending_start = None
+    for idx, leg in enumerate(labeled):
+        is_last = (idx == len(labeled) - 1)
+        cur = leg
+        if pending_start is not None:
+            cur = _mk(pending_start, leg['end'], leg['direction'])
+            cur['label'] = _label(cur, merged)
+            pending_start = None
+        if (not is_last and cur['n'] < leg_min_bars
+                and not cur['label'].startswith('shock')):
+            pending_start = cur['start']
         else:
-            merged.append(leg)
+            merged.append(cur)
     return merged
 
 

@@ -4,10 +4,11 @@ and require the row for D to be identical. Run: CHECKLIST_DATA_DIR=... python3 t
 import os, sys, json, warnings; warnings.filterwarnings('ignore')
 os.environ.setdefault('GRID_FILE', '/nonexistent')          # default cutoffs only (same code path, faster)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import numpy as np, pandas as pd, engine as E
+import numpy as np, pandas as pd
 from multiprocessing import Pool
 
 def setup():
+    import engine as E
     E.H71.load_buckets(); E.HIST.clear(); E.load_history(E.HISTF); E.GRIDV.clear(); E.GRIDV.update(E.load_grid())
     plan, _ = E.tf_plan(); C = E.load_context()
     C['shares_by'] = {k: g for k, g in C['shares'].groupby('ticker')}; C['regsho_by'] = {k: g.date.values for k, g in C['regsho'].groupby('symbol')}
@@ -15,6 +16,7 @@ def setup():
     return plan, C
 
 def check(tk, cut_dates=('2020-06-15', '2021-09-01', '2022-12-30', '2024-12-31')):
+    import engine as E
     plan, C = setup(); g = E.load_bars([tk]); full, _ = E.run_ticker(tk, g, C, plan); full = full.set_index('date')
     res = []
     for cd in cut_dates:
